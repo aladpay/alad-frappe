@@ -1,0 +1,44 @@
+[project]
+name = "alad_payments"
+authors = [{ name = "Alad", email = "support@alad.et" }]
+description = "Alad payment gateway for Frappe and ERPNext: Telebirr, CBE and Ethiopian bank payments"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+dynamic = ["version"]
+# requests ships with Frappe.
+dependencies = []
+
+[project.urls]
+Homepage = "https://alad.et"
+Source = "https://github.com/aladpay/alad-frappe"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = [
+	"E101", # indentation contains mixed spaces and tabs
+	"E402", # module level import not at top of file
+	"E501", # line too long
+	"F401", # imported but unused
+	"W191", # indentation contains tabs
+	"UP030", # use implicit references for positional format fields
+	"UP031", # use format specifiers instead of percent format
+	"UP032", # use f-string instead of format call
+]
+typing-modules = ["frappe.types.DF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true
