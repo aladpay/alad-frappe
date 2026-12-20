@@ -14,7 +14,7 @@ Homepage = "https://alad.et"
 Source = "https://github.com/aladpay/alad-frappe"
 
 [build-system]
-requires = ["flit_core >=3.4,<4"]
+requires = ["flit_core >=3.4,<5"]
 build-backend = "flit_core.buildapi"
 
 [tool.bench.frappe-dependencies]
